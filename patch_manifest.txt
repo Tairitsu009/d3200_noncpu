@@ -1,0 +1,41 @@
+Nikon D3200 v1.04 Non-CPU M + A Mode Auto-Tv Firmware v5 (-1.0 EV Calibrated RO:0xBFC9DE9C, Center=-59/64=-0.92 EV)
+A-CPU (a830m010300.bin): 190 total bytes modified (including 2-byte CRC16 trailer @ 0xC0000)
+B-CPU (b830104a.bin):    7 total bytes modified (8 code bytes + 2-byte CRC16 trailer @ 0xC7FFFE)
+Original A-CPU CRC16: 0xCF15 -> Patched CRC16: 0xFE49 (full CRC16=0x0000)
+Original B-CPU CRC16: 0xAD8B -> Patched CRC16: 0xE872 (full CRC16=0x0000)
+Original Outer CRC16: 0x424D -> Patched Outer CRC16: 0x424D (full CRC16=0x0000)
+
+Output Files:
+  output_noncpu_MA_v5/a830m010300.bin                    SHA256=AF1DFA53A0C36BF9E5DD121CBC37403EC270E5D9AC6C6E4BAE655401FEFA6F20
+  output_noncpu_MA_v5/b830104a.bin                       SHA256=584682D506F80180B2A9E71722AE8BAA4B9E1742973645C5F4BBE94372F7B9B9
+  output_noncpu_MA_v5/D3200_0104.decoded-package.patched.bin SHA256=F6149037061F244B2939F90FA6F7B9016C9B359D77FB7DD84566CA3AA43C6AC4
+  output_noncpu_MA_v5/D3200_0104.bin                     SHA256=79414D502186192F8BE10979E682956CE169E8738FCBFE075223F9B27452A1F1
+
+A-CPU Patch Table:
+  - Code Cave (Entries 1-3)                    | VA 0xBFCA06E0 | off 0xA06E0 (64B) | FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF -> F7 FF 4A FF F0 69 A2 48 F0 00 22 04 6A 00 72 00 E8 A0 65 00 F7 FF 4A FF F0 88 A2 40 72 03 F0 00 60 01 72 02 E8 A0 65 00 67 54 A2 40 E2 F0 F0 00 2A 06 A4 40 72 03 F0 00 60 01 72 02 6A 00 E8 A0
+  - Site #1: M-mode skip 0xBFC2CFE4            | VA 0xBFC2CA08 | off 0x2CA08 ( 4B) | 1A 1F B3 F9 -> 65 00 65 00
+  - Site #2: 0xFFFF6085 writer                 | VA 0xBFC3348E | off 0x3348E (14B) | 67 54 A2 40 E2 F0 F0 00 2A 0E A4 40 72 03 -> 1A 5F 81 C2 65 00 F0 00 2A 0E 65 00 65 00
+  - Site #3: A-mode skip 0xBFC2CFE4            | VA 0xBFC2CB46 | off 0x2CB46 ( 6B) | 67 55 A2 40 72 03 -> 1A 5F 81 BD 65 00
+  - Site #4: 0xFFFF6047 err 0x10               | VA 0xBFC28FA6 | off 0x28FA6 ( 6B) | 92 08 A2 40 72 03 -> 1A 5F 81 BD 65 00
+  - Site #5: Task04 251C4 err 0x10             | VA 0xBFC25308 | off 0x25308 ( 6B) | 92 02 A2 40 72 03 -> 1A 5F 81 BD 65 00
+  - Site #6: Task04 2479C gate #1              | VA 0xBFC24870 | off 0x24870 (16B) | F7 FF 4A FF F0 69 A2 48 F0 00 2A 04 A6 40 72 03 -> 1A 5F 81 B8 65 00 65 00 65 00 65 00 65 00 65 00
+  - Site #7: Task04 25A08 gate #2              | VA 0xBFC25A2C | off 0x25A2C (16B) | F7 FF 4A FF F0 69 A2 48 F0 00 2A 04 A7 40 72 03 -> 1A 5F 81 B8 65 00 65 00 65 00 65 00 65 00 65 00
+  - Site #8: Task04 263AC gate #3              | VA 0xBFC26424 | off 0x26424 (16B) | F7 FF 4A FF F0 69 A2 48 F0 00 2A 04 A6 40 72 03 -> 1A 5F 81 B8 65 00 65 00 65 00 65 00 65 00 65 00
+  - Site #9: 0xBFC2479C save +ra               | VA 0xBFC2479C | off 0x2479C ( 4B) | F7 00 64 B5 -> F7 00 64 F5
+  - Site #10: 0xBFC24A8C restore +ra           | VA 0xBFC24A8C | off 0x24A8C ( 4B) | F7 00 64 35 -> F7 00 64 75
+  - Site #11: 0xBFC251C4 save 0x58+ra          | VA 0xBFC251C4 | off 0x251C4 ( 4B) | F7 00 64 BA -> F7 00 64 FB
+  - Site #12: 0xBFC25A00 rest 0x58+ra          | VA 0xBFC25A00 | off 0x25A00 ( 4B) | F7 00 64 3A -> F7 00 64 7B
+  - Site #13: 0xBFC263AC save +ra              | VA 0xBFC263AC | off 0x263AC ( 4B) | F7 00 64 B5 -> F7 00 64 F5
+  - Site #14: 0xBFC265CA restore +ra           | VA 0xBFC265CA | off 0x265CA ( 4B) | F7 00 64 35 -> F7 00 64 75
+  - Site #15: A-CPU Metering init              | VA 0xBFC48B56 | off 0x48B56 ( 4B) | F0 00 22 03 -> 65 00 65 00
+  - Site #16: A-CPU Metering update            | VA 0xBFC48C4A | off 0x48C4A ( 4B) | F0 00 22 09 -> 65 00 65 00
+  - Site #17: Non-CPU focusing-screen table    | VA 0xBFC9DE9C | off 0x9DE9C (30B) | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> FF EF FF E6 FF DE FF E2 FF E9 FF D8 FF CF FF C5 FF CA FF D2 FF DA FF D4 FF D1 FF D0 FF D3
+  - Site #18: Pipeline #7 enable non-CPU tbl   | VA 0xBFC56F64 | off 0x56F64 ( 4B) | F0 00 61 17 -> 65 00 65 00
+  - Site #19: Pipeline #8 enable non-CPU 0x40  | VA 0xBFC573B6 | off 0x573B6 ( 4B) | F0 00 61 18 -> 65 00 65 00
+  - Site #20: A-CPU 0xBFC2A550 mode unlock     | VA 0xBFC2A5F0 | off 0x2A5F0 ( 4B) | F0 00 22 08 -> 65 00 65 00
+
+B-CPU Patch Table:
+  - B-Site #1: Info-Screen Metering Enable     | VA 0x0039AE02 | off 0x35AE02 ( 2B) | E2 07 -> 9F A0
+  - B-Site #2: Info-Screen Metering Icon       | VA 0x00391186 | off 0x351186 ( 2B) | E3 05 -> E0 05
+  - B-Site #3: Main Info Metering Enable       | VA 0x003CA4AC | off 0x38A4AC ( 2B) | 88 30 -> 88 20
+  - B-Site #4: Main Info Metering Icon         | VA 0x003C46D0 | off 0x3846D0 ( 2B) | 88 30 -> 88 20
